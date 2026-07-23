@@ -20,3 +20,12 @@ steps:
     Dockerfile: '$(dockerfilePath)'
     tags: |
       $(tag)
+- task: KubernetesManifest@1
+  displayName: Deploy to AKS
+  inputs:
+    action: deploy
+    kubernetesServiceConnection: 'aks-connection'
+    namespace: 'default'
+    manifests: 'k8s-deployment.yaml'
+    containers: |
+      areebacr1.azurecr.io/azure-devops-project:$(tag)
