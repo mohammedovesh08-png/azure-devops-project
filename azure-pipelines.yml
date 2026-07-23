@@ -14,7 +14,7 @@ steps:
 - task: Docker@2
   displayName: Build and Push Image
   inputs:
-    containerRegistry: 'azure-connection'
+    containerRegistry: 'acr-connection'
     repository: '$(imageRepository)'
     command: 'buildAndPush'
     Dockerfile: '$(dockerfilePath)'
