@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: demo-app
-        image: reyadevopsacr.azurecr.io/demo-app:latest
+        image: areebacr1.azurecr.io/azure-devops-project:latest
         ports:
         - containerPort: 80
 
