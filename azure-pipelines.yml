@@ -27,5 +27,5 @@ steps:
     kubernetesServiceConnection: 'aks-connection'
     namespace: 'default'
     manifests: 'k8s-deployment.yaml'
-    containers: |
-      areebacr1.azurecr.io/azure-devops-project:$(tag)
+    containers: 
+  areebacr1.azurecr.io/azure-devops-project:$(Build.BuildId)
