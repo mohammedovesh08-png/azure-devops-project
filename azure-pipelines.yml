@@ -1,1 +1,22 @@
+trigger:
+- main
 
+pool:
+  name: demo-pool
+
+variables:
+  imageRepository: 'azure-devops-project'
+  acrName: 'areebacr1'
+  dockerfilePath: 'Dockerfile'
+  tag: '$(Build.BuildId)'
+
+steps:
+- task: Docker@2
+  displayName: Build and Push Image
+  inputs:
+    containerRegistry: 'azure-connection'
+    repository: '$(imageRepository)'
+    command: 'buildAndPush'
+    Dockerfile: '$(dockerfilePath)'
+    tags: |
+      $(tag)
