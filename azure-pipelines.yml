@@ -30,4 +30,4 @@ steps:
     manifests: |
       k8s-deployment.yaml
     containers: |
-      areebacr1.azurecr.io/azure-devops-project:$(Build.BuildId)
+      areebaacr1.azurecr.io/azure-devops-project:$(Build.BuildId)
